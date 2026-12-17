@@ -1,14 +1,14 @@
 const jwt=require('jsonwebtoken')
 
 const userMiddleware=(req,res,next)=>{
-    const token=req.headers['authorization'].slice(7)
-    console.log(token);
+    const authorization=req.headers['authorization']
+    const token=authorization?.startsWith('Bearer ') ? authorization.slice(7) : null
 
     if(token){
         try{
     console.log("Inside try");
 
-    req.user = jwt.verify(token, process.env.jwtKey);
+    req.user = jwt.verify(token, process.env.jwtkey);
 
     console.log(req.user);
     next()

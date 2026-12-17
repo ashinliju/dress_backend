@@ -1,14 +1,14 @@
 const jwt=require('jsonwebtoken')
 
 const adminMiddleware=(req,res,next)=>{
-    const token=req.headers['authorization'].slice(7)
-    console.log(token);
+    const authorization=req.headers['authorization']
+    const token=authorization?.startsWith('Bearer ') ? authorization.slice(7) : null
 
     if(token){
         try {
             console.log("Inside try");
 
-            const jwtverify=jwt.verify(token,process.env.jwtKey)
+            const jwtverify=jwt.verify(token,process.env.jwtkey)
             console.log(jwtverify);
             // req.payload=jwtverify.userMail
             req.role=jwtverify.role

@@ -15,10 +15,7 @@ const server = express();
 
 server.use(express.json());
 server.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://YOUR-VERCEL-DOMAIN.vercel.app"
-    ],
+    origin: true,
     credentials: true
 }));
 
