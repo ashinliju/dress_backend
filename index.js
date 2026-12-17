@@ -14,7 +14,13 @@ const adminRouter = require('./Router/adminRoute');
 const server = express();
 
 server.use(express.json());
-server.use(cors());
+server.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://YOUR-VERCEL-DOMAIN.vercel.app"
+    ],
+    credentials: true
+}));
 
 server.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
