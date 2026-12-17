@@ -14,6 +14,12 @@ exports.addCollection = async (req, res) => {
             stock
         } = req.body;
 
+        if (!dressName || !category || !description || !size || !color || !stock || !price) {
+            return res.status(400).json({
+                message: "Please fill in all required collection fields."
+            });
+        }
+
         // const existingDress = await collecton.findOne({ dressName });
 
         // if (existingDress) {

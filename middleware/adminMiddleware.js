@@ -8,7 +8,8 @@ const adminMiddleware=(req,res,next)=>{
         try {
             console.log("Inside try");
 
-            const jwtverify=jwt.verify(token,process.env.jwtkey)
+            const secret = process.env.jwtkey || process.env.jwtKey
+            const jwtverify=jwt.verify(token,secret)
             console.log(jwtverify);
             // req.payload=jwtverify.userMail
             req.role=jwtverify.role

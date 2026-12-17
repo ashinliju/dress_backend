@@ -8,7 +8,8 @@ const userMiddleware=(req,res,next)=>{
         try{
     console.log("Inside try");
 
-    req.user = jwt.verify(token, process.env.jwtkey);
+    const secret = process.env.jwtkey || process.env.jwtKey
+    req.user = jwt.verify(token, secret);
 
     console.log(req.user);
     next()
