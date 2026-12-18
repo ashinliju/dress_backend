@@ -2,8 +2,8 @@
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const uploadsDirectory = require('../config/uploads');
 
-const uploadsDirectory = path.join(__dirname, '..', 'uploads');
 fs.mkdirSync(uploadsDirectory, { recursive: true });
 
 // Storage configuration

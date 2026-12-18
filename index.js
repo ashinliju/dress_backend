@@ -5,7 +5,7 @@ require('./config/db');
 
 const express = require("express");
 const cors = require('cors');
-const path = require("path");
+const uploadsDirectory = require('./config/uploads');
 
 const userRouter = require('./Router/userRoute');
 const collectionRouter = require('./Router/collectionRouter');
@@ -19,7 +19,7 @@ server.use(cors({
     credentials: true
 }));
 
-server.use("/uploads", express.static(path.join(__dirname, "uploads")));
+server.use("/uploads", express.static(uploadsDirectory));
 
 server.use(userRouter);
 server.use(collectionRouter);
